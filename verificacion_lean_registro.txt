@@ -1,0 +1,21 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'CuadradosMagicos3x3.Nivel3.Seccion8_90.teorema_cota_lineal_mod1_c1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_90.teorema_cota_lineal_mod1_c1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_90.identidades_paralelogramo_asimetrico_1267' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_90.generalizacion_coeficiente_k_mod1_1267' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_90.necesidad_hipotesis_1267' depends on axioms: [propext]
+'CuadradosMagicos3x3.Nivel3.Seccion8_90.testigos_aritmeticos_consistencia_1267' depends on axioms: [propext]
+'CuadradosMagicos3x3.Nivel3.Seccion8_90.teorema_1267_maestro_cota_lineal_mod1_c1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_1: 0
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0

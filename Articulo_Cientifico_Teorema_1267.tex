@@ -1,0 +1,100 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+
+\title{Cota lineal \texttt{mod1} por paralelogramo asimétrico en la rama $c = 1$\\
+de centros triprimos ($N_3$) y generalización a coeficiente arbitrario $k \ge 2$\\[4pt]
+\large Teorema \#1267 del Índice Maestro de MILO (\path{teorema_cota_lineal_mod1_c1})}
+\author{Guillermo Antonio Rojas Avilés\\MILO, Honda, Tolima, Colombia\\\url{https://cuadradosmagicos3x3.com/}}
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el estudio del proyecto MILO sobre cuadrados mágicos primitivos $3 \times 3$ formados por nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$) y distintos, el Nivel 3 ($N_3$, centros triprimos $E = p^{2a} q^{2b} r^{2c}$) analiza las congruencias gaussianas de la rama de una sola pareja coprima ($c = 1$). Cuando el divisor $D \in \{F, G, H\}$ procede de un término de coeficiente unitario en las ecuaciones asimétricas \texttt{EqA} o \texttt{EqB}, se obtiene la divisibilidad $D \mid |w_X + 2 s w_Y|^2$ entre dos enteros gaussianos de igual norma $M_0 = (P Q W)^2 / N_U$. El \textbf{Teorema \#1267} del Índice Maestro de MILO (\path{teorema_cota_lineal_mod1_c1}, Sección 8.90) demuestra incondicionalmente sobre $\mathbb{Z}$ la cota estricta $D \cdot N_U < 9 (P Q W)^2$, una de las tres piezas algebraicas que sostienen los $46$ cierres incondicionales de la Sección 8.90 (incluyendo el cierre al $100\,\%$ de $c = 1$ doblemente central). En este artículo exponemos su demostración completa y desarrollamos cuatro motores estructurales derivados: las identidades exactas del paralelogramo asimétrico con optimalidad asintótica de la constante $9$ ($|w_X + 2 w_Y|^2 = 9 M_0 - 4$), la generalización a coeficiente arbitrario $k \ge 2$ ($D \cdot N_U < (k + 1)^2 (P Q W)^2$), pruebas formales de necesidad mediante contraejemplos y tres testigos gaussianos exactos, todo verificado en Lean 4.36.0 + Mathlib sin \texttt{sorry} ni \texttt{native\_decide}.
+\end{abstract}
+
+\textbf{Palabras clave.} Cuadrados mágicos de cuadrados, centros triprimos ($N_3$), rama $c = 1$, paralelogramo asimétrico, enteros gaussianos, verificación formal en Lean 4.
+
+\section{Introducción y alcance del resultado}
+El problema de determinar si existe una matriz mágica primitiva $3 \times 3$ cuyas nueve entradas son cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) y distintos, con ocho sumas mágicas iguales (tres filas, tres columnas y dos diagonales), permanece abierto. Su análisis contemporáneo combina la formulación elíptica de Bremner \cite{bremner}, la aritmética en enteros gaussianos y anillos finitos de Cain \cite{cain}, la existencia constructiva en órdenes $\ge 4$ probada por Rome y Yamagishi \cite{rome} y la geometría algebraica de la superficie asociada estudiada por Auel y Singer \cite{auel}.
+
+En el proyecto MILO quedaron excluidos los centros primitivos con a lo sumo dos divisores primos distintos (Niveles $N_1$ y $N_2$). En el Nivel 3 ($N_3$, centros triprimos $L = p^a q^b r^c$, $P = p^{2a}$, $Q = q^{2b}$, $W = r^{2c}$), la rama $c = 1$ (una pareja coprima y tres parejas especiales con escalas $F, G, H$) conduce a ecuaciones lineales entre cuatro partes imaginarias gaussianas. En la Sección 8.90 \cite{sec890}, al extraer el máximo factor común gaussiano primitivo $U$ (de norma $N_U$) de dos términos con coeficientes asimétricos $(1, \pm 2)$ en \texttt{EqA} o \texttt{EqB}, los cocientes $w_X = x_X + i y_X$ y $w_Y = x_Y + i y_Y$ comparten norma $M_0 = (P Q W)^2 / N_U > 0$ y el tercer término aporta $D \mid |w_X + 2 s w_Y|^2$ ($s \in \{\pm 1\}$). Este artículo desarrolla la demostración completa y la verificación formal del \textbf{Teorema \#1267} del Índice Maestro de MILO (\path{teorema_cota_lineal_mod1_c1}):
+
+\medskip
+\textbf{Teorema (Teorema \#1267 — \path{teorema_cota_lineal_mod1_c1} y optimalidad de $9$).}
+\emph{Sean $x_X, y_X, x_Y, y_Y, s, D, N_U, M_0, P Q W \in \mathbb{Z}$ tales que $s^2 = 1$, $x_X^2 + y_X^2 = M_0$, $x_Y^2 + y_Y^2 = M_0$, $M_0 > 0$, $N_U > 0$, $N_U M_0 = (P Q W)^2$, $w_X \ne s w_Y$ ($x_X - s x_Y \ne 0 \lor y_X - s y_Y \ne 0$) y $D \mid |w_X + 2 s w_Y|^2$. Entonces:}
+\[
+D \cdot N_U < 9 (P Q W)^2.
+\]
+\emph{Más aún, rige el rango exacto $M_0 \le |w_X + 2 s w_Y|^2 < 9 M_0$, la constante $9$ es asintóticamente óptima (la familia $w_X = (m, m+1)$, $w_Y = (m+1, m)$ alcanza $|w_X + 2 w_Y|^2 = 9 M_0 - 4$), y para todo coeficiente entero $k \ge 2$ la divisibilidad $D \mid |w_X + k s w_Y|^2$ implica $D \cdot N_U < (k + 1)^2 (P Q W)^2$.}
+\medskip
+
+\textbf{Delimitación honesta del alcance.} Este resultado certifica incondicionalmente la cota lineal \texttt{mod1} $D \cdot N_U < 9 (P Q W)^2$, su generalización a todo $k \ge 2$ y la optimalidad asintótica de la constante $9$, constituyendo una de las piezas de los $46$ nuevos cierres de la Sección 8.90 en $c = 1$. No cierra por sí solo las configuraciones restantes de $c = 1$ ni el Nivel 3 ($N_3$) global; tanto $N_3$ como el problema general $9/9$ estrictamente positivo ($\omega(E) \ge 4$) permanecen abiertos.
+
+\section{Identidades del paralelogramo asimétrico y optimalidad de $9$}
+Sobre $\mathbb{Z}$, usando únicamente $s^2 = 1$ y $|w_X|^2 = |w_Y|^2 = M_0$, el Motor 1 establece tres identidades exactas \cite{dem}:
+\[
+\begin{aligned}
+|w_X + 2 s w_Y|^2 &= M_0 + 2 |w_X + s w_Y|^2 \ge M_0 > 0, \\
+|w_X + 2 s w_Y|^2 + 2 |w_X - s w_Y|^2 &= 9 M_0, \\
+|w_X + 2 s w_Y|^2 + |w_X - 2 s w_Y|^2 &= 10 M_0.
+\end{aligned}
+\]
+La primera garantiza automáticamente la positividad estricta $|w_X + 2 s w_Y|^2 \ge M_0 > 0$, permitiendo deducir $D \le |w_X + 2 s w_Y|^2$ a partir de $D \mid |w_X + 2 s w_Y|^2$ (sin hipótesis extra de no anulación). La segunda, combinada con $w_X \ne s w_Y$ ($|w_X - s w_Y|^2 > 0$), fuerza $|w_X + 2 s w_Y|^2 < 9 M_0$, de donde $D < 9 M_0$ y, multiplicando por $N_U > 0$, se obtiene $D \cdot N_U < 9 N_U M_0 = 9 (P Q W)^2$.
+
+\textbf{Optimalidad asintótica de la constante $9$.} Para todo $m \in \mathbb{Z}$, la pareja $w_X = (m, m+1)$ y $w_Y = (m+1, m)$ cumple $|w_X|^2 = |w_Y|^2 = M := m^2 + (m+1)^2$, $|w_X - w_Y|^2 = 2$ y
+\[
+|w_X + 2 w_Y|^2 = (3 m + 2)^2 + (3 m + 1)^2 = 9 M - 4.
+\]
+Por tanto $|w_X + 2 w_Y|^2 / M = 9 - 4/M \to 9^-$ cuando $m \to \infty$, demostrando que ninguna constante menor que $9$ puede sustituir a $9$ en el Teorema \#1267.
+
+\section{Generalización a coeficiente $k \ge 2$, necesidad y testigos}
+El Motor 2 extiende las dos identidades clave a todo entero $k \ge 2$:
+\[
+|w_X + k s w_Y|^2 + k |w_X - s w_Y|^2 = (k + 1)^2 M_0, \qquad
+|w_X + k s w_Y|^2 = (k - 1)^2 M_0 + k |w_X + s w_Y|^2 \ge (k - 1)^2 M_0 > 0.
+\]
+De ellas se sigue incondicionalmente $D \cdot N_U < (k + 1)^2 (P Q W)^2$, recuperando el Teorema \#1267 como el caso $k = 2$. El Motor 3 prueba la necesidad formal de $w_X \ne s w_Y$ (contraejemplo $w_X = w_Y = (1, 0), D = 9 \implies D N_U = 9 \not< 9$) y de $s^2 = 1$ (contraejemplo $s = 2, w_X = (1, 0), w_Y = (0, 1), D = 17 \implies D N_U = 17 \not< 9$). Finalmente, el Motor 4 certifica tres testigos gaussianos exactos: (A) ortogonal $w_X = (1, 2), w_Y = (-2, 1)$ ($M_0 = 5, D = 25, D N_U = 125 < 225$), (B) cercano a la cota $w_X = (3, 4), w_Y = (4, 3)$ ($M_0 = 25, |w_X + 2 w_Y|^2 = 221 < 225 = 9 M_0$) y (C) mínimo exacto $w_X = (3, 4), w_Y = (-3, -4)$ ($|w_X + 2 w_Y|^2 = 25 = M_0$).
+
+\section{Verificación formal en Lean 4.36.0 + Mathlib}
+El paquete \path{09_Teorema_1267_Cota_Lineal_Mod1_C1/} contiene el extracto puro (\texttt{Teorema1267\allowbreak CotaLinealMod1C1.lean}) y el objetivo Lake extendido (\texttt{Teorema1267\allowbreak CotaLinealMod1C1\allowbreak Verificado.lean}), compilados en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{EXIT\_CODE=0}, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide}, exclusivamente sobre axiomas estándar):
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{57mm}p{59mm}p{39mm}@{}}
+\hline
+\textbf{Declaración en Lean 4} & \textbf{Contenido certificado} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\texttt{teorema\_cota\_lineal\_mod1\_c1} & Teorema \#1267 puro: $D \cdot N_U < 9 (P Q W)^2$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{identidades\_paralelogramo\_asimetrico\_1267} & Motor 1: identidades 2D, rango $[M_0, 9M_0]$ y familia $9M-4$ & \texttt{propext, choice, Quot.sound} \\
+\texttt{generalizacion\_coeficiente\_k\_mod1\_1267} & Motor 2: cota $D \cdot N_U < (k+1)^2 (P Q W)^2$ ($\forall k \ge 2$) & \texttt{propext, choice, Quot.sound} \\
+\texttt{necesidad\_hipotesis\_1267} & Motor 3: contraejemplos para $w_X \ne s w_Y$ y $s^2 = 1$ & \texttt{propext} \\
+\texttt{testigos\_aritmeticos\_consistencia\_1267} & Motor 4: 3 testigos gaussianos ($M_0 = 5$ y $M_0 = 25$) & \texttt{propext} \\
+\texttt{teorema\_1267\_maestro\_cota\_lineal\_mod1\_c1} & Teorema Maestro unificado del Logro \#09 & \texttt{propext, choice, Quot.sound} \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner} A. Bremner, \emph{On squares of squares}, Acta Arithmetica 88 (1999), 289--297. \url{https://matwbn.icm.edu.pl/ksiazki/aa/aa88/aa8837.pdf}.
+\bibitem{cain} O. Cain, \emph{Gaussian Integers, Rings, Finite Fields, and the Magic Square of Squares}, arXiv:1908.03236 (2019). \url{https://arxiv.org/abs/1908.03236}.
+\bibitem{rome} N. Rome y S. Yamagishi, \emph{On the existence of magic squares of powers}, Research in Number Theory 11, 91 (2025). \url{https://doi.org/10.1007/s40993-025-00671-5}.
+\bibitem{auel} A. Auel y B. Singer, \emph{The algebraic geometry of 3-by-3 magic squares of squares}, arXiv:2609.09351 (2026). \url{https://arxiv.org/abs/2609.09351}.
+\bibitem{sec890} Sistema MILO. Sección 8.90, \path{FORMAL_N3/CotaCuarticaC1_CierreTotalDC_46Cierres_8_90.lean}, declaración \path{teorema_cota_lineal_mod1_c1} (líneas 369--413).
+\bibitem{dem} G. A. Rojas Avilés (Sistema MILO). \emph{Demostración completa del Teorema \#1267 de MILO}. Documento adjunto del paquete \path{09_Teorema_1267_Cota_Lineal_Mod1_C1}.
+\end{thebibliography}
+\end{document}

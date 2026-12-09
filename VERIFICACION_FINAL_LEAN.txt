@@ -1,0 +1,27 @@
+VERIFICACION FINAL EN LEAN 4.36.0 + MATHLIB — LOGRO #09 (TEOREMA #1267)
+========================================================================
+Carpeta: F:\DEMOSTRACION\LOGROS_MATEMATICOS\09_Teorema_1267_Cota_Lineal_Mod1_C1
+Fecha y hora (Honda, Tolima): 2026-12-09 13:13 (-05:00)
+Toolchain: Lean 4.36.0 (leanprover/lean4:v4.36.0) + Mathlib local (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+Ejecucion: estrictamente en serie (LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS: 0)
+
+Comandos ejecutados:
+  1. lean -j 1 --root=/tmp/lean_logro1267 -o /tmp/lean_logro1267/Teorema1267CotaLinealMod1C1.olean Teorema1267CotaLinealMod1C1.lean
+     -> EXIT_CODE_1: 0 (0 errores, 0 warnings)
+  2. lean -j 1 --root=/tmp/lean_logro1267 Teorema1267CotaLinealMod1C1Verificado.lean
+     -> EXIT_CODE_2: 0 (0 errores, 0 warnings)
+
+Declaraciones certificadas (6/6 exclusivamente sobre axiomas estandar):
+  - CuadradosMagicos3x3.Nivel3.Seccion8_90.teorema_cota_lineal_mod1_c1               : [propext, Classical.choice, Quot.sound]
+  - CuadradosMagicos3x3.Nivel3.Seccion8_90.identidades_paralelogramo_asimetrico_1267 : [propext, Classical.choice, Quot.sound]
+  - CuadradosMagicos3x3.Nivel3.Seccion8_90.generalizacion_coeficiente_k_mod1_1267    : [propext, Classical.choice, Quot.sound]
+  - CuadradosMagicos3x3.Nivel3.Seccion8_90.necesidad_hipotesis_1267                  : [propext]
+  - CuadradosMagicos3x3.Nivel3.Seccion8_90.testigos_aritmeticos_consistencia_1267    : [propext]
+  - CuadradosMagicos3x3.Nivel3.Seccion8_90.teorema_1267_maestro_cota_lineal_mod1_c1  : [propext, Classical.choice, Quot.sound]
+
+Cero sorry, cero sorryAx, sin native_decide.
+Contraste exacto SymPy 1.14.0: 3/3 identidades del paralelogramo asimetrico para todo k = 0,
+familia asintotica wX=(m,m+1), wY=(m+1,m) con |wX+2wY|^2 = 9*M - 4, y 3 testigos gaussianos exactos.
+Documentos PDF compilados en directorio temporal con MiKTeX (3 pasadas, 0 errores, 0 referencias indefinidas):
+  - Articulo_Cientifico_Teorema_1267.pdf (3 paginas)
+  - Demostracion_Completa_Teorema_1267.pdf (3 paginas)

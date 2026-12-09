@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+
+\title{Demostración completa del Teorema \#1267 de MILO:\\
+Cota lineal \texttt{mod1} ($D \cdot N_U < 9 (P Q W)^2$) en $c = 1$,\\
+paralelogramo asimétrico, optimalidad de $9$ y generalización a todo $k \ge 2$}
+\author{Guillermo Antonio Rojas Avilés\\MILO, Honda, Tolima, Colombia\\\url{https://cuadradosmagicos3x3.com/}}
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducción y alcance del resultado}
+El proyecto MILO estudia la existencia o imposibilidad de una matriz mágica primitiva $3 \times 3$ formada por nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) y distintos con ocho sumas mágicas iguales. Cerrados los centros primitivos con a lo sumo dos divisores primos distintos (Niveles $N_1$ y $N_2$), el Nivel 3 ($N_3$) analiza los centros triprimos $E = L^2 = p^{2a} q^{2b} r^{2c}$ ($p, q, r \equiv 1 \pmod 4$). En la rama de una sola pareja coprima ($c = 1$), cuando un divisor $D \in \{F, G, H\}$ procede de una congruencia asimétrica $D \mid \operatorname{Im}(z_X \pm 2 z_Y)$ en \texttt{EqA} o \texttt{EqB}, extraer el máximo factor común gaussiano primitivo $U$ (de norma $N_U$) conduce a dos cocientes $w_X = x_X + i y_X$, $w_Y = x_Y + i y_Y$ de norma común $M_0 = (P Q W)^2 / N_U$ con $D \mid |w_X + 2 s w_Y|^2$.
+
+\textbf{Enunciado completo (Teorema \#1267 y extensión estructural de cuatro motores).}
+El Teorema \#1267 del Índice Maestro de MILO (\path{teorema_cota_lineal_mod1_c1}, Sección 8.90, líneas 369--413 de \path{FORMAL_N3/CotaCuarticaC1_CierreTotalDC_46Cierres_8_90.lean}) establece:
+\begin{quote}
+\emph{Sean $x_X, y_X, x_Y, y_Y, s, D, N_U, M_0, P Q W \in \mathbb{Z}$ con $s^2 = 1$, $x_X^2 + y_X^2 = M_0$, $x_Y^2 + y_Y^2 = M_0$, $M_0 > 0$, $N_U > 0$, $N_U M_0 = (P Q W)^2$, $x_X - s x_Y \ne 0 \lor y_X - s y_Y \ne 0$ y $D \mid (x_X + 2 s x_Y)^2 + (y_X + 2 s y_Y)^2$. Entonces $D \cdot N_U < 9 (P Q W)^2$.}
+\end{quote}
+En este documento desarrollamos la demostración paso a paso de:
+\begin{enumerate}
+  \item La demostración directa del Teorema \#1267 mediante las dos identidades del paralelogramo asimétrico (Paso 1).
+  \item El rango exacto $M_0 \le |w_X + 2 s w_Y|^2 \le 9 M_0$, la identidad dual $|w_X + 2 s w_Y|^2 + |w_X - 2 s w_Y|^2 = 10 M_0$ y la prueba de optimalidad asintótica de la constante $9$ mediante la familia $w_X = (m, m+1), w_Y = (m+1, m)$ (Paso 2, Motor 1).
+  \item La generalización a todo coeficiente entero $k \ge 2$: $D \cdot N_U < (k + 1)^2 (P Q W)^2$ (Paso 3, Motor 2).
+  \item La necesidad estricta de $w_X \ne s w_Y$ y $s^2 = 1$ (contraejemplos explícitos) y tres testigos gaussianos exactos (Paso 4, Motores 3--4).
+\end{enumerate}
+
+\textbf{Delimitación honesta del alcance.} Esta demostración certifica incondicionalmente la cota lineal \texttt{mod1} $D \cdot N_U < 9 (P Q W)^2$, su generalización para todo $k \ge 2$ y la optimalidad asintótica de $9$. No cierra por sí sola las configuraciones abiertas restantes de $c = 1$ ni el Nivel 3 ($N_3$) global; tanto $N_3$ como el problema general $9/9$ estrictamente positivo ($\omega(E) \ge 4$) permanecen abiertos.
+
+\section{Paso 1: Demostración directa del Teorema \#1267}
+Denotemos $N_+ := (x_X + 2 s x_Y)^2 + (y_X + 2 s y_Y)^2$, $S_- := (x_X - s x_Y)^2 + (y_X - s y_Y)^2$ y $S_+ := (x_X + s x_Y)^2 + (y_X + s y_Y)^2$.
+
+\begin{enumerate}
+  \item \textbf{Positividad de $S_-$:} Por hipótesis, $x_X - s x_Y \ne 0$ ó $y_X - s y_Y \ne 0$. El cuadrado de todo entero no nulo es estrictamente positivo y el otro cuadrado es $\ge 0$, luego $S_- > 0$.
+  \item \textbf{Positividad automática de $N_+$:} Expandiendo con $x_X^2 + y_X^2 = M_0$, $x_Y^2 + y_Y^2 = M_0$ y $s^2 = 1$:
+  \[
+  \begin{aligned}
+  N_+ &= (x_X^2 + y_X^2) + 4 s (x_X x_Y + y_X y_Y) + 4 s^2 (x_Y^2 + y_Y^2) \\
+      &= 2\big((x_X^2 + y_X^2) + 2 s (x_X x_Y + y_X y_Y) + s^2 (x_Y^2 + y_Y^2)\big) - (x_X^2 + y_X^2) + 2 s^2 (x_Y^2 + y_Y^2) \\
+      &= 2 S_+ - M_0 + 2 M_0 = M_0 + 2 S_+.
+  \end{aligned}
+  \]
+  Como $M_0 > 0$ y $S_+ \ge 0$, resulta $N_+ \ge M_0 > 0$.
+  \item \textbf{Identidad de cota superior $9 M_0$:} Sumando $N_+ + 2 S_-$, los términos cruzados $+4 s (x_X x_Y + y_X y_Y)$ y $-4 s (x_X x_Y + y_X y_Y)$ se cancelan exactamente:
+  \[
+  \begin{aligned}
+  N_+ + 2 S_- &= 3 (x_X^2 + y_X^2) + 6 s^2 (x_Y^2 + y_Y^2) = 3 M_0 + 6 M_0 = 9 M_0.
+  \end{aligned}
+  \]
+  \item \textbf{Conclusión:} Como $N_+ > 0$ y $D \mid N_+$, necesariamente $D \le N_+$ (todo divisor entero de un entero positivo es menor o igual que éste). Como $S_- > 0$, la identidad $N_+ + 2 S_- = 9 M_0$ implica $N_+ < 9 M_0$, luego $D < 9 M_0$. Multiplicando ambos miembros por $N_U > 0$ y aplicando $N_U M_0 = (P Q W)^2$:
+  \[
+  D \cdot N_U = N_U \cdot D < N_U \cdot (9 M_0) = 9 (N_U M_0) = 9 (P Q W)^2. \tag*{$\square$}
+  \]
+\end{enumerate}
+
+\section{Paso 2: Rango exacto, identidad dual y optimalidad asintótica de $9$ (Motor 1)}
+De las dos identidades del Paso 1 se deduce el rango exacto
+\[
+M_0 \le |w_X + 2 s w_Y|^2 \le 9 M_0,
+\]
+alcanzándose el extremo inferior $M_0$ si y solo si $w_X = -s w_Y$ ($S_+ = 0$) y el extremo superior $9 M_0$ si y solo si $w_X = s w_Y$ ($S_- = 0$). Sumando $|w_X + 2 s w_Y|^2$ y $|w_X - 2 s w_Y|^2$ se cancelan los términos cruzados $\pm 4 s (x_X x_Y + y_X y_Y)$, dando la identidad dual de paralelogramo
+\[
+|w_X + 2 s w_Y|^2 + |w_X - 2 s w_Y|^2 = 2 (x_X^2 + y_X^2) + 8 s^2 (x_Y^2 + y_Y^2) = 10 M_0.
+\]
+
+\textbf{Optimalidad asintótica de $9$.} Para todo $m \in \mathbb{Z}$, elegimos $w_X = (m, m+1)$ y $w_Y = (m+1, m)$ con $s = 1$. Ambos tienen norma $M := m^2 + (m+1)^2 = 2 m^2 + 2 m + 1$, son distintos ($w_X - w_Y = (-1, 1) \ne (0, 0)$, $|w_X - w_Y|^2 = 2$), y satisfacen exactamente:
+\[
+|w_X + 2 w_Y|^2 = (m + 2(m+1))^2 + ((m+1) + 2 m)^2 = (3 m + 2)^2 + (3 m + 1)^2 = 18 m^2 + 18 m + 5 = 9 M - 4.
+\]
+Por consiguiente $|w_X + 2 w_Y|^2 / M = 9 - 4 / M \to 9^-$ al crecer $m$, probando que la constante $9$ del Teorema \#1267 es óptima. \hfill$\square$
+
+\section{Paso 3: Generalización a todo coeficiente entero $k \ge 2$ (Motor 2)}
+Para cualquier entero $k \ge 2$, denotando $N_k := (x_X + k s x_Y)^2 + (y_X + k s y_Y)^2$, el mismo mecanismo de cancelación de productos cruzados produce las dos identidades exactas:
+\[
+\begin{aligned}
+N_k + k S_- &= (k + 1)(x_X^2 + y_X^2) + (k^2 + k) s^2 (x_Y^2 + y_Y^2) = (k + 1)^2 M_0, \\
+N_k &= k S_+ + (1 - k)(x_X^2 + y_X^2) + (k^2 - k) s^2 (x_Y^2 + y_Y^2) = (k - 1)^2 M_0 + k S_+.
+\end{aligned}
+\]
+Como $k \ge 2$, se tiene $(k - 1)^2 \ge 1 > 0$ y $k > 0$, de donde $N_k \ge (k - 1)^2 M_0 > 0$. Si $D \mid N_k$ y $w_X \ne s w_Y$ ($S_- > 0$), resulta $D \le N_k < (k + 1)^2 M_0$, y multiplicando por $N_U > 0$:
+\[
+D \cdot N_U < (k + 1)^2 (P Q W)^2.
+\]
+El Teorema \#1267 corresponde exactamente a $k = 2$, $(2 + 1)^2 = 9$. \hfill$\square$
+
+\section{Paso 4: Necesidad de hipótesis y testigos gaussianos exactos (Motores 3 y 4)}
+\textbf{Necesidad formal (Motor 3):}
+\begin{itemize}
+  \item \emph{Sin $w_X \ne s w_Y$:} $(x_X, y_X, x_Y, y_Y, s, D, N_U, M_0, P Q W) = (1, 0, 1, 0, 1, 9, 1, 1, 1)$ cumple todas las hipótesis restantes con $D \mid 9$, pero $D \cdot N_U = 9 \not< 9 = 9 (P Q W)^2$.
+  \item \emph{Sin $s^2 = 1$:} $(x_X, y_X, x_Y, y_Y, s, D, N_U, M_0, P Q W) = (1, 0, 0, 1, 2, 17, 1, 1, 1)$ cumple $w_X \ne s w_Y$ y $17 \mid (1^2 + 4^2) = 17$, pero $D \cdot N_U = 17 \not< 9$.
+\end{itemize}
+
+\textbf{Testigos gaussianos exactos (Motor 4, con $s = 1$):}
+\begin{center}
+\footnotesize
+\begin{tabular}{ccccccc}
+\hline
+Testigo & $w_X$ & $w_Y$ & $(M_0, N_U, PQW)$ & $w_X + 2 w_Y$ & $|w_X + 2 w_Y|^2$ & Cota $D N_U < 9 (PQW)^2$ \\
+\hline
+A (ortogonal) & $(1, 2)$ & $(-2, 1)$ & $(5, 5, 5)$  & $(-3, 4)$   & $25 = 5 M_0$  & $125 < 225$ \\
+B (cercano a $9$) & $(3, 4)$ & $(4, 3)$  & $(25, 1, 5)$ & $(11, 10)$  & $221 = 9 M_0 - 4$ & $221 < 225$ \\
+C (mínimo $M_0$) & $(3, 4)$ & $(-3, -4)$ & $(25, 1, 5)$ & $(-3, -4)$ & $25 = M_0$    & $25 < 225$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Paso 5: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+El paquete incluye dos módulos Lean 4.36.0 + Mathlib compilados en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}, \texttt{EXIT\_CODE=0}, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide}):
+\begin{itemize}
+  \item \path{Teorema1267CotaLinealMod1C1.lean}: extracto puro del Teorema \#1267 (\path{teorema_cota_lineal_mod1_c1}).
+  \item \path{Teorema1267CotaLinealMod1C1Verificado.lean}: importa el extracto puro y certifica los cuatro motores (\path{identidades_paralelogramo_asimetrico_1267}, \path{generalizacion_coeficiente_k_mod1_1267}, \path{necesidad_hipotesis_1267}, \path{testigos_aritmeticos_consistencia_1267}) y el Teorema Maestro (\path{teorema_1267_maestro_cota_lineal_mod1_c1}), todos exclusivamente sobre axiomas estándar.
+\end{itemize}
+
+\textbf{Alcance honesto.} Quedan certificadas la cota lineal \texttt{mod1} $D \cdot N_U < 9 (P Q W)^2$, su generalización para todo $k \ge 2$ y la optimalidad asintótica de $9$ en $c = 1$; el cierre global del Nivel 3 ($N_3$) y el problema general $9/9$ estrictamente positivo ($\omega(E) \ge 4$) permanecen abiertos.
+
+\end{document}
