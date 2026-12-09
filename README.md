@@ -1,4 +1,4 @@
-# Logro Matemático #09 — Teorema #1267 de MILO (`teorema_cota_lineal_mod1_c1`)
+# Teorema #1267 de MILO (`teorema_cota_lineal_mod1_c1`)
 
 ## Español
 
